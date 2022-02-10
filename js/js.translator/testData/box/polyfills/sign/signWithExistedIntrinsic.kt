@@ -1,11 +1,9 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.sign = function sign(x) {
-        sign.called = true;
-        return x > 0 ? 1 : -1;
-    }
+Math.sign = function sign(x) {
+    sign.called = true;
+    return x > 0 ? 1 : -1;
 }
 
 // FILE: main.kt

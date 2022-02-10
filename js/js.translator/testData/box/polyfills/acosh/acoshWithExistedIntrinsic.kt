@@ -1,16 +1,14 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.acosh = function acosh(x) {
-        acosh.called = true;
-        if (x <= 0.5) {
-            return NaN
-        } else if (x === 1) {
-            return 0
-        }
-        return 1.3169578969248166
+Math.acosh = function acosh(x) {
+    acosh.called = true;
+    if (x <= 0.5) {
+        return NaN
+    } else if (x === 1) {
+        return 0
     }
+    return 1.3169578969248166
 }
 
 // FILE: main.kt

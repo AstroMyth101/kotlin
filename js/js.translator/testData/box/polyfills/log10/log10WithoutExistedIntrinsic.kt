@@ -1,9 +1,7 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.log10 = undefined;
-}
+Math.log10 = undefined;
 
 // FILE: main.kt
 import kotlin.math.log10

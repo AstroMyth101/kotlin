@@ -1,15 +1,13 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.atanh = function atanh(x) {
-        atanh.called = true;
-        switch (x) {
-            case -1: return -Infinity
-            case 0: return 0.0
-            case 0.5: return 0.5493061443340548
-            case 1: return Infinity
-        }
+Math.atanh = function atanh(x) {
+    atanh.called = true;
+    switch (x) {
+        case -1: return -Infinity
+        case 0: return 0.0
+        case 0.5: return 0.5493061443340548
+        case 1: return Infinity
     }
 }
 

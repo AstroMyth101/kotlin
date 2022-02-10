@@ -1,9 +1,7 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.sign = undefined;
-}
+Math.sign = undefined;
 
 // FILE: main.kt
 import kotlin.math.sign

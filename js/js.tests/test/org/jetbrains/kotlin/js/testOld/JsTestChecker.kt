@@ -143,7 +143,6 @@ object NashornJsTestChecker : AbstractNashornJsTestChecker() {
 
     override val preloadedScripts = listOf(
         BasicWasmBoxTest.TEST_DATA_DIR_PATH + "nashorn-polyfills.js",
-        BasicWasmBoxTest.TEST_DATA_DIR_PATH + "jsBoxFlag.js",
         DIST_DIR_JS_PATH + "kotlin.js",
         DIST_DIR_JS_PATH + "kotlin-test.js"
     )
@@ -169,7 +168,6 @@ object V8JsTestChecker : AbstractJsTestChecker() {
         override fun initialValue() =
             ScriptEngineV8().apply {
                 val preloadedScripts = listOf(
-                    BasicWasmBoxTest.TEST_DATA_DIR_PATH + "jsBoxFlag.js",
                     DIST_DIR_JS_PATH + "kotlin.js",
                     DIST_DIR_JS_PATH + "kotlin-test.js"
                 )

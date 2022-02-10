@@ -1,17 +1,15 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.trunc = function trunc(x) {
-        trunc.called = true;
-        if (isNaN(x)) {
-            return NaN;
-        }
-        if (x > 0) {
-            return Math.floor(x);
-        }
-        return Math.ceil(x);
+Math.trunc = function trunc(x) {
+    trunc.called = true;
+    if (isNaN(x)) {
+        return NaN;
     }
+    if (x > 0) {
+        return Math.floor(x);
+    }
+    return Math.ceil(x);
 }
 
 // FILE: main.kt

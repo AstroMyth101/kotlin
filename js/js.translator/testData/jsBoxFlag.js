@@ -1,1 +1,0 @@
-Object.__legacyBackend__ = true;

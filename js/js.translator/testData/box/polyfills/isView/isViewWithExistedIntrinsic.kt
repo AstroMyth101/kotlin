@@ -1,11 +1,9 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    ArrayBuffer.isView = function isView(a) {
-        isView.called = true;
-        return a != null && a.__proto__ != null && a.__proto__.__proto__ === Int8Array.prototype.__proto__;
-    }
+ArrayBuffer.isView = function isView(a) {
+    isView.called = true;
+    return a != null && a.__proto__ != null && a.__proto__.__proto__ === Int8Array.prototype.__proto__;
 }
 
 // FILE: main.kt

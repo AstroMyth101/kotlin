@@ -1,15 +1,13 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.expm1 = function expm1(x) {
-        expm1.called = true;
-        switch (x) {
-            case -1: return -0.6321205588285577
-            case 0: return 0.0
-            case 1: return 1.718281828459045
-            case 2: return 6.38905609893065
-        }
+Math.expm1 = function expm1(x) {
+    expm1.called = true;
+    switch (x) {
+        case -1: return -0.6321205588285577
+        case 0: return 0.0
+        case 1: return 1.718281828459045
+        case 2: return 6.38905609893065
     }
 }
 

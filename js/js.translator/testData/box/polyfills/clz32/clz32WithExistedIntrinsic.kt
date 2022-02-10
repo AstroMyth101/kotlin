@@ -1,15 +1,13 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.clz32 = function clz32(x) {
-        clz32.called = true;
-        var asUint = x >>> 0;
-        if (asUint === 0) {
-            return 32;
-        }
-        return 31 - (Math.log(asUint) / Math.LN2 | 0) | 0; // the "| 0" acts like math.floor
+Math.clz32 = function clz32(x) {
+    clz32.called = true;
+    var asUint = x >>> 0;
+    if (asUint === 0) {
+        return 32;
     }
+    return 31 - (Math.log(asUint) / Math.LN2 | 0) | 0; // the "| 0" acts like math.floor
 }
 
 // FILE: main.kt

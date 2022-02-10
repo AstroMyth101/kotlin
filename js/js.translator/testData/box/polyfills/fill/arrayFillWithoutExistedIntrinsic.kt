@@ -1,9 +1,7 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Int32Array.prototype.fill = undefined;
-}
+Int32Array.prototype.fill = undefined;
 
 // FILE: main.kt
 fun box(): String {

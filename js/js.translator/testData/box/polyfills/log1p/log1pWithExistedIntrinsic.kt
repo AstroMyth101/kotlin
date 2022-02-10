@@ -1,15 +1,13 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.log1p = function log1p(x) {
-        log1p.called = true;
-        switch (x) {
-            case -2: return NaN
-            case -1: return -Infinity
-            case 0: return 0
-            case 1: return 0.6931471805599453
-        }
+Math.log1p = function log1p(x) {
+    log1p.called = true;
+    switch (x) {
+        case -2: return NaN
+        case -1: return -Infinity
+        case 0: return 0
+        case 1: return 0.6931471805599453
     }
 }
 

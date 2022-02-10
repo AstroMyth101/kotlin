@@ -1,10 +1,8 @@
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.imul = function imul(a, b) {
-        imul.called = true;
-        return a * b
-    }
+Math.imul = function imul(a, b) {
+    imul.called = true;
+    return a * b
 }
 
 // FILE: main.kt

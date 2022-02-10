@@ -1,9 +1,7 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.cosh = undefined;
-}
+Math.cosh = undefined;
 
 // FILE: main.kt
 import kotlin.math.cosh

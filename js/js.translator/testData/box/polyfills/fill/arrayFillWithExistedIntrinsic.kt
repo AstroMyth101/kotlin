@@ -1,14 +1,12 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Int32Array.prototype.fill = function fill(value) {
-        fill.called = true;
-        for (var i = 0; i < this.length; i++) {
-            this[i] = value;
-        }
-        return this
+Int32Array.prototype.fill = function fill(value) {
+    fill.called = true;
+    for (var i = 0; i < this.length; i++) {
+        this[i] = value;
     }
+    return this
 }
 
 // FILE: main.kt

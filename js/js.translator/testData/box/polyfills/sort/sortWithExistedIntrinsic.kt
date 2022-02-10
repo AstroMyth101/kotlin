@@ -1,11 +1,9 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Int32Array.prototype.sort = function sort(compareFunction) {
-        sort.called = true;
-        return Array.prototype.sort.call(this, compareFunction);
-    }
+Int32Array.prototype.sort = function sort(compareFunction) {
+    sort.called = true;
+    return Array.prototype.sort.call(this, compareFunction);
 }
 
 // FILE: main.kt

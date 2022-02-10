@@ -1,11 +1,9 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.log2 = function log2(x) {
-        log2.called = true;
-        return Math.log(x) * Math.LOG2E;
-    }
+Math.log2 = function log2(x) {
+    log2.called = true;
+    return Math.log(x) * Math.LOG2E;
 }
 
 // FILE: main.kt

@@ -1,11 +1,9 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.hypot = function hypot(a, b) {
-        hypot.called = true;
-        return Math.sqrt(a*a + b*b)
-    }
+Math.hypot = function hypot(a, b) {
+    hypot.called = true;
+    return Math.sqrt(a*a + b*b)
 }
 
 // FILE: main.kt

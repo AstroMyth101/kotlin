@@ -1,8 +1,6 @@
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.imul = undefined;
-}
+Math.imul = undefined;
 
 // FILE: main.kt
 fun box(): String {

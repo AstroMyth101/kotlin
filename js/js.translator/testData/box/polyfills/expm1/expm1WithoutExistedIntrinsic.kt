@@ -1,9 +1,7 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.expm1 = undefined;
-}
+Math.expm1 = undefined;
 
 // FILE: main.kt
 import kotlin.math.expm1

@@ -1,15 +1,13 @@
 // WITH_STDLIB
 // TARGET_BACKEND: JS_IR
 // FILE: main.js
-if (!isLegacyBackend()) {
-    Math.tanh = function tanh(x) {
-        tanh.called = true;
-        switch (x) {
-            case -1: return -0.7615941559557649
-            case 0: return 0
-            case 1: return 0.7615941559557649
-            case Infinity: return 1
-        }
+Math.tanh = function tanh(x) {
+    tanh.called = true;
+    switch (x) {
+        case -1: return -0.7615941559557649
+        case 0: return 0
+        case 1: return 0.7615941559557649
+        case Infinity: return 1
     }
 }
 
