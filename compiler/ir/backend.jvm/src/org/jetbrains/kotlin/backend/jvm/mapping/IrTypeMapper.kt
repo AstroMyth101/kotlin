@@ -23,6 +23,7 @@ import org.jetbrains.kotlin.ir.symbols.IrScriptSymbol
 import org.jetbrains.kotlin.ir.symbols.IrTypeParameterSymbol
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.util.*
+import org.jetbrains.kotlin.load.kotlin.NON_EXISTENT_CLASS_NAME
 import org.jetbrains.kotlin.load.kotlin.TypeMappingMode
 import org.jetbrains.kotlin.name.SpecialNames
 import org.jetbrains.kotlin.types.AbstractTypeMapper
@@ -129,7 +130,14 @@ class IrTypeMapper(private val context: JvmBackendContext) : KotlinTypeMapperBas
         type: IrType,
         mode: TypeMappingMode = TypeMappingMode.DEFAULT,
         sw: JvmSignatureWriter? = null
-    ): Type = AbstractTypeMapper.mapType(this, type, mode, sw)
+    ): Type {
+        if (!context.state.classBuilderMode.generateBodies && type is IrErrorType) {
+            val objectType = Type.getObjectType(NON_EXISTENT_CLASS_NAME)
+            sw?.writeAsmType(objectType)
+            return objectType
+        }
+        return AbstractTypeMapper.mapType(this, type, mode, sw)
+    }
 
     override fun JvmSignatureWriter.writeGenericType(type: KotlinTypeMarker, asmType: Type, mode: TypeMappingMode) {
         if (type !is IrSimpleType) return

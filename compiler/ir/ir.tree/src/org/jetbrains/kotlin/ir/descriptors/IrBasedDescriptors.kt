@@ -30,6 +30,7 @@ import org.jetbrains.kotlin.serialization.deserialization.descriptors.Deserializ
 import org.jetbrains.kotlin.storage.LockBasedStorageManager
 import org.jetbrains.kotlin.storage.StorageManager
 import org.jetbrains.kotlin.types.*
+import org.jetbrains.kotlin.types.ErrorUtils.createErrorType
 
 /* Descriptors that serve purely as a view into IR structures.
    Created each time at the borderline between IR-based and descriptor-based code (such as inliner).
@@ -1133,6 +1134,7 @@ private fun getContainingDeclaration(declaration: IrDeclaration): DeclarationDes
 
 fun IrType.toIrBasedKotlinType(): KotlinType = when (this) {
     is IrSimpleType -> makeKotlinType(classifier, arguments, hasQuestionMark)
+    is IrErrorType -> createErrorType("ERROR_TYPE: ${toString()}")
     else -> TODO(toString())
 }
 

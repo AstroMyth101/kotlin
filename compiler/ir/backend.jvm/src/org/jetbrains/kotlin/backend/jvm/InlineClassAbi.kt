@@ -120,6 +120,7 @@ object InlineClassAbi {
 
 val IrType.requiresMangling: Boolean
     get() {
+        if (this is IrErrorType) return false
         val irClass = erasedUpperBound
         return irClass.isSingleFieldValueClass && irClass.fqNameWhenAvailable != StandardNames.RESULT_FQ_NAME
     }
