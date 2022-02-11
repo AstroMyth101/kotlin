@@ -196,9 +196,9 @@ run {
     // Add regular gradle test tasks
     dependsOn(tasksOf(Test))
     dependsOn(tasksOf(CoverageTest))
-    // Bitcode that is generated in presence of caches differs from the "closed world"-generated,
+    // Bitcode that is generated in presence of caches or two-stage compilation differs from the "closed world"-generated,
     // so disable these tests for now.
-    if (cacheTesting == null) {
+    if (cacheTesting == null && !twoStageEnabled) {
         dependsOn(tasksOf(FileCheckTest))
     }
     dependsOn(":kotlin-native:Interop:Indexer:check")
