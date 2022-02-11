@@ -19,6 +19,7 @@ import org.gradle.deployment.internal.DeploymentHandle
 import org.gradle.deployment.internal.DeploymentRegistry
 import org.gradle.process.internal.ExecHandle
 import org.gradle.process.internal.ExecHandleFactory
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJsCompilation
 import org.jetbrains.kotlin.gradle.targets.js.RequiredKotlinJsDependency
@@ -237,6 +238,13 @@ constructor(
             resolveFromModulesFirst = resolveFromModulesFirst,
             webpackMajorVersion = webpackMajorVersion
         )
+
+        if (compilation.target.platformType == KotlinPlatformType.wasm) {
+            config.experiments += listOf(
+                "asyncWebAssembly",
+                "topLevelAwait"
+            )
+        }
 
         webpackConfigAppliers
             .forEach { it(config) }
