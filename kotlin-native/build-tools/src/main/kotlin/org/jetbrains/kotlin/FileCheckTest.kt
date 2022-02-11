@@ -36,8 +36,8 @@ open class FileCheckTest : DefaultTask() {
     /**
      * Optional cinterop task dependency.
      */
-    @Optional
-    @Input
+    @get:Optional
+    @get:Input
     var interop: String? = null
 
     @TaskAction
@@ -48,29 +48,29 @@ open class FileCheckTest : DefaultTask() {
     /**
      * What prefix should checked for pattern instead of default CHECK?
      */
-    @Input
-    @Optional
+    @get:Input
+    @get:Optional
     var checkPrefix: String? = null
 
     /**
      * Compiler pipeline phase name, after which check should be done
      */
-    @Input
+    @get:Input
     var phaseToCheck: String = "CStubs"
 
     /**
      * Should we generate framework instead of an executable?
      * This option is useful for, well, checking framework-specific code.
      */
-    @Input
+    @get:Input
     var generateFramework: Boolean = false
 
-    @Input
-    @Optional
+    @get:Input
+    @get:Optional
     var additionalFileCheckFlags: List<String>? = null
 
-    @Optional
-    @Input
+    @get:Optional
+    @get:Input
     var targetName: String = project.testTarget.name
 
     @get:Internal
