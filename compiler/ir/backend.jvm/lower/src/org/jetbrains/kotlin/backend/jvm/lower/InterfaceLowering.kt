@@ -152,7 +152,6 @@ internal class InterfaceLowering(val context: JvmBackendContext) : IrElementTran
                     val defaultImpl = createDefaultImpl(function)
                     defaultImpl.body = function.moveBodyTo(defaultImpl)
                     function.body = null
-                    function.modality = Modality.ABSTRACT
                 }
 
                 /**
