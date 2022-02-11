@@ -198,7 +198,7 @@ run {
     dependsOn(tasksOf(CoverageTest))
     // Bitcode that is generated in presence of caches or two-stage compilation differs from the "closed world"-generated,
     // so disable these tests for now.
-    if (cacheTesting == null && !twoStageEnabled) {
+    if (cacheTesting == null && !twoStageEnabled && project.testTarget != 'linux_mips32') {
         dependsOn(tasksOf(FileCheckTest))
     }
     dependsOn(":kotlin-native:Interop:Indexer:check")
